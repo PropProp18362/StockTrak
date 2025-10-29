@@ -1,0 +1,25 @@
+# Node
+node_modules
+pnpm-lock.yaml
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Build outputs
+.next
+out
+dist
+build
+storybook-static
+
+# Editor
+.DS_Store
+.idea
+.vscode
+*.swp
+
+# Misc
+coverage
