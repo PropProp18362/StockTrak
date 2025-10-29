@@ -1,0 +1,36 @@
+# Node
+node_modules/
+.turbo/
+dist/
+build/
+.next/
+out/
+coverage/
+*.log
+
+# Environment files
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Editor directories and files
+.vscode/
+.idea/
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Misc
+coverage/
+logs/
