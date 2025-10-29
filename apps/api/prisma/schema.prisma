@@ -1,0 +1,224 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Sentiment {
+  BULLISH
+  BEARISH
+  NEUTRAL
+}
+
+enum RecommendationAction {
+  BUY
+  SELL
+  HOLD
+  WATCH
+}
+
+enum IpoStatus {
+  RUMORED
+  FILED
+  PRICED
+  LISTED
+  DELAYED
+  WITHDRAWN
+}
+
+enum PreferenceKey {
+  THEME
+  LANGUAGE
+  NOTIFICATIONS
+}
+
+enum DataProviderName {
+  ALPHA_VANTAGE
+  POLYGON
+  FINNHUB
+  IEX_CLOUD
+  INTERNAL
+}
+
+enum DataProviderState {
+  ONLINE
+  DEGRADED
+  OFFLINE
+  MAINTENANCE
+}
+
+model User {
+  id               String               @id @default(uuid())
+  email            String               @unique
+  displayName      String
+  createdAt        DateTime             @default(now())
+  updatedAt        DateTime             @updatedAt
+  deletedAt        DateTime?
+  watchlists       Watchlist[]
+  preferences      UserPreference[]
+  recommendations  AiRecommendation[]
+}
+
+model UserPreference {
+  id        String         @id @default(uuid())
+  userId    String
+  key       PreferenceKey
+  value     Json
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, key])
+}
+
+model Stock {
+  id              String             @id @default(uuid())
+  symbol          String             @unique
+  name            String
+  exchange        String
+  currency        String
+  sector          String?
+  industry        String?
+  description     String?
+  isActive        Boolean            @default(true)
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+  deletedAt       DateTime?
+  quotes          StockQuote[]
+  historical      HistoricalPrice[]
+  ipoEvent        IpoEvent?
+  watchlistItems  WatchlistItem[]
+  aiInsights      AiInsight[]
+}
+
+model StockQuote {
+  id        String   @id @default(uuid())
+  stockId   String
+  timestamp DateTime
+  price     Decimal  @db.Decimal(18, 4)
+  open      Decimal? @db.Decimal(18, 4)
+  high      Decimal? @db.Decimal(18, 4)
+  low       Decimal? @db.Decimal(18, 4)
+  volume    Int?
+  createdAt DateTime @default(now())
+
+  stock Stock @relation(fields: [stockId], references: [id], onDelete: Cascade)
+
+  @@index([stockId, timestamp])
+}
+
+model HistoricalPrice {
+  id        String   @id @default(uuid())
+  stockId   String
+  date      DateTime
+  open      Decimal  @db.Decimal(18, 4)
+  high      Decimal  @db.Decimal(18, 4)
+  low       Decimal  @db.Decimal(18, 4)
+  close     Decimal  @db.Decimal(18, 4)
+  volume    Int?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  stock Stock @relation(fields: [stockId], references: [id], onDelete: Cascade)
+
+  @@unique([stockId, date])
+  @@index([stockId, date])
+}
+
+model IpoEvent {
+  id            String    @id @default(uuid())
+  stockId       String    @unique
+  status        IpoStatus
+  expectedDate  DateTime?
+  priceRangeMin Decimal?  @db.Decimal(18, 4)
+  priceRangeMax Decimal?  @db.Decimal(18, 4)
+  notes         String?
+  source        String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  deletedAt     DateTime?
+
+  stock Stock @relation(fields: [stockId], references: [id], onDelete: Cascade)
+}
+
+model Watchlist {
+  id          String          @id @default(uuid())
+  userId      String
+  name        String
+  isDefault   Boolean         @default(false)
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+  deletedAt   DateTime?
+  items       WatchlistItem[]
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, name])
+}
+
+model WatchlistItem {
+  id          String    @id @default(uuid())
+  watchlistId String
+  stockId     String
+  position    Int       @default(0)
+  createdAt   DateTime  @default(now())
+  deletedAt   DateTime?
+
+  watchlist Watchlist @relation(fields: [watchlistId], references: [id], onDelete: Cascade)
+  stock     Stock     @relation(fields: [stockId], references: [id], onDelete: Cascade)
+
+  @@unique([watchlistId, stockId])
+  @@index([stockId])
+}
+
+model AiInsight {
+  id              String             @id @default(uuid())
+  stockId         String
+  summary         String
+  detail          String?
+  sentiment       Sentiment
+  confidence      Decimal?           @db.Decimal(5, 4)
+  source          String?
+  generatedAt     DateTime           @default(now())
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+  deletedAt       DateTime?
+  recommendations AiRecommendation[]
+
+  stock Stock @relation(fields: [stockId], references: [id], onDelete: Cascade)
+
+  @@index([stockId, generatedAt])
+}
+
+model AiRecommendation {
+  id        String                @id @default(uuid())
+  insightId String
+  userId    String?
+  action    RecommendationAction
+  rationale String?
+  priority  Int                   @default(0)
+  createdAt DateTime              @default(now())
+  deletedAt DateTime?
+
+  insight AiInsight @relation(fields: [insightId], references: [id], onDelete: Cascade)
+  user    User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([insightId])
+  @@index([userId])
+}
+
+model DataProviderStatus {
+  id            String            @id @default(uuid())
+  provider      DataProviderName  @unique
+  status        DataProviderState
+  statusMessage String?
+  latencyMs     Int?
+  lastCheckedAt DateTime          @default(now())
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+  metadata      Json?
+}
