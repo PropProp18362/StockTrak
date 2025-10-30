@@ -1,0 +1,22 @@
+# Node
+node_modules/
+.pnpm-store/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pytest_cache/
+.venv/
+
+# Editors
+.vscode/
+.idea/
+
+# Data
+*.db
+*.sqlite
+
+# Cache
+ruff_cache/
