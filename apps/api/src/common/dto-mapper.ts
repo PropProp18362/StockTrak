@@ -1,6 +1,7 @@
-import type { AiInsight, AiRecommendation, HistoricalPrice, IpoEvent, Prisma, Stock, StockQuote } from "@prisma/client";
+import type { AiInsight, AiPrediction, AiRecommendation, HistoricalPrice, IpoEvent, Prisma, Stock, StockQuote } from "@prisma/client";
 import type {
   AiInsightDto,
+  AiPredictionDto,
   AiRecommendationDto,
   HistoricalPriceDto,
   IpoEventDto,
@@ -115,5 +116,22 @@ export function mapAiInsight<T extends AiRecommendation | undefined | null>(
     updatedAt: insight.updatedAt.toISOString(),
     deletedAt: toIsoString(insight.deletedAt),
     recommendations: insight.recommendations?.map(mapAiRecommendation)
+  };
+}
+
+export function mapAiPrediction(prediction: AiPrediction): AiPredictionDto {
+  return {
+    id: prediction.id,
+    stockId: prediction.stockId,
+    horizon: prediction.horizon,
+    expectedReturnBps: toNumber(prediction.expectedReturnBps),
+    projectedPrice: toNumber(prediction.projectedPrice),
+    confidence: toNumber(prediction.confidence),
+    rationale: prediction.rationale,
+    generatedAt: prediction.generatedAt.toISOString(),
+    validUntil: toIsoString(prediction.validUntil),
+    createdAt: prediction.createdAt.toISOString(),
+    updatedAt: prediction.updatedAt.toISOString(),
+    deletedAt: toIsoString(prediction.deletedAt)
   };
 }

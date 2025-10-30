@@ -74,6 +74,21 @@ type RecommendationRecord = {
   deletedAt: Date | null;
 };
 
+type PredictionRecord = {
+  id: string;
+  stockId: string;
+  horizon: string;
+  expectedReturnBps: Prisma.Decimal | null;
+  projectedPrice: Prisma.Decimal | null;
+  confidence: Prisma.Decimal | null;
+  rationale: string | null;
+  generatedAt: Date;
+  validUntil: Date | null;
+  createdAt: Date;
+  updatedAt: Date;
+  deletedAt: Date | null;
+};
+
 type UpsertArgs = {
   where: { stockId_date: { stockId: string; date: Date } } | { stockId: string };
   update: Record<string, unknown>;

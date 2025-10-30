@@ -20,6 +20,13 @@ enum RecommendationAction {
   WATCH
 }
 
+enum PredictionHorizon {
+  INTRADAY
+  SHORT_TERM
+  MEDIUM_TERM
+  LONG_TERM
+}
+
 enum IpoStatus {
   RUMORED
   FILED
@@ -92,6 +99,7 @@ model Stock {
   historical      HistoricalPrice[]
   ipoEvent        IpoEvent?
   watchlistItems  WatchlistItem[]
+  aiPredictions   AiPrediction[]
   aiInsights      AiInsight[]
 }
 
@@ -173,6 +181,27 @@ model WatchlistItem {
 
   @@unique([watchlistId, stockId])
   @@index([stockId])
+}
+
+model AiPrediction {
+  id                String              @id @default(uuid())
+  stockId           String
+  horizon           PredictionHorizon
+  expectedReturnBps Decimal?            @db.Decimal(10, 4)
+  projectedPrice    Decimal?            @db.Decimal(18, 4)
+  confidence        Decimal?            @db.Decimal(5, 4)
+  rationale         String?
+  generatedAt       DateTime            @default(now())
+  validUntil        DateTime?
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+  deletedAt         DateTime?
+
+  stock Stock @relation(fields: [stockId], references: [id], onDelete: Cascade)
+
+  @@unique([stockId, horizon])
+  @@index([stockId, horizon])
+  @@index([validUntil])
 }
 
 model AiInsight {

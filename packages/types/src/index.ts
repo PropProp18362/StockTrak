@@ -18,6 +18,13 @@ export enum RecommendationAction {
   WATCH = "WATCH"
 }
 
+export enum PredictionHorizon {
+  INTRADAY = "INTRADAY",
+  SHORT_TERM = "SHORT_TERM",
+  MEDIUM_TERM = "MEDIUM_TERM",
+  LONG_TERM = "LONG_TERM"
+}
+
 export enum IpoStatus {
   RUMORED = "RUMORED",
   FILED = "FILED",
@@ -165,6 +172,21 @@ export interface AiInsightDto {
   recommendations?: AiRecommendationDto[];
 }
 
+export interface AiPredictionDto {
+  id: UUID;
+  stockId: UUID;
+  horizon: PredictionHorizon;
+  expectedReturnBps?: number | null;
+  projectedPrice?: number | null;
+  confidence?: number | null;
+  rationale?: string | null;
+  generatedAt: ISODateString;
+  validUntil?: ISODateString | null;
+  createdAt: ISODateString;
+  updatedAt: ISODateString;
+  deletedAt?: ISODateString | null;
+}
+
 export interface DataProviderStatusDto {
   id: UUID;
   provider: DataProviderName;
@@ -247,6 +269,17 @@ export interface CreateAiInsightInput {
   recommendations?: CreateAiRecommendationInput[];
 }
 
+export interface CreateAiPredictionInput {
+  stockId: UUID;
+  horizon: PredictionHorizon;
+  expectedReturnBps?: number | null;
+  projectedPrice?: number | null;
+  confidence?: number | null;
+  rationale?: string | null;
+  generatedAt?: ISODateString;
+  validUntil?: ISODateString | null;
+}
+
 export interface CreateWatchlistInput {
   userId: UUID;
   name: string;
@@ -257,4 +290,49 @@ export interface CreateWatchlistItemInput {
   watchlistId: UUID;
   stockId: UUID;
   position?: number;
+}
+
+export interface AiServiceRecommendationDto {
+  symbol: string;
+  action: RecommendationAction;
+  rationale?: string | null;
+  priority?: number;
+  userId?: UUID | null;
+}
+
+export interface AiServiceInsightDto {
+  symbol: string;
+  summary: string;
+  detail?: string | null;
+  sentiment: Sentiment;
+  confidence?: number | null;
+  source?: string | null;
+  generatedAt: ISODateString;
+  recommendations?: AiServiceRecommendationDto[];
+}
+
+export interface AiServicePredictionDto {
+  symbol: string;
+  horizon: PredictionHorizon;
+  expectedReturnBps?: number | null;
+  projectedPrice?: number | null;
+  confidence?: number | null;
+  rationale?: string | null;
+  generatedAt: ISODateString;
+  validUntil?: ISODateString | null;
+}
+
+export interface FetchAiPredictionsResponse {
+  predictions: AiServicePredictionDto[];
+  generatedAt: ISODateString;
+}
+
+export interface FetchAiInsightsResponse {
+  insights: AiServiceInsightDto[];
+  generatedAt: ISODateString;
+}
+
+export interface FetchAiRecommendationsResponse {
+  recommendations: AiServiceRecommendationDto[];
+  generatedAt: ISODateString;
 }
