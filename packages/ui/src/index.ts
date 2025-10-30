@@ -1,6 +1,10 @@
 export * from "./components/button";
 export * from "./components/card";
+export * from "./components/carousel";
 export * from "./components/chart-shell";
+export * from "./components/drawer";
+export * from "./components/filter-chip";
+export * from "./components/modal";
 export * from "./components/skeleton";
 export * from "./components/toast";
 export { cn } from "./lib/cn";

@@ -7,6 +7,8 @@
     "dev:web": "pnpm --filter web dev",
     "lint:web": "pnpm --filter web lint",
     "typecheck:web": "pnpm --filter web typecheck",
+    "test:web": "pnpm --filter web test",
+    "e2e": "pnpm --filter web e2e",
     "dev:ui": "pnpm --filter ui storybook",
     "build": "pnpm recursive run build"
   }

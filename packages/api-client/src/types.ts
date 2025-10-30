@@ -45,4 +45,66 @@ export interface IPOListingDTO {
   listingDate: string;
   priceRange: [number, number];
   leadUnderwriter: string;
+  oversubscribed?: string;
+  spotlight?: string;
+  exchange?: string;
+  sector?: string;
+  status?: "upcoming" | "priced" | "listed";
+  prospectusUrl?: string;
+  estimatedMarketCap?: number;
+  sharesOffered?: number;
+}
+
+export interface IPOFilterOptions {
+  exchange?: string[];
+  sector?: string[];
+  dateRange?: {
+    start: string;
+    end: string;
+  };
+  status?: string[];
+}
+
+export interface AIInsightDTO {
+  id: string;
+  category: "recommendation" | "risk" | "opportunity" | "alert";
+  title: string;
+  summary: string;
+  sentiment: "positive" | "negative" | "neutral";
+  confidence: number; // 0-1
+  actionable: boolean;
+  publishedAt: string;
+  expiresAt?: string;
+  relatedSymbols?: string[];
+}
+
+export interface AIRecommendationDTO {
+  id: string;
+  type: "buy" | "sell" | "hold";
+  symbol: string;
+  targetPrice?: number;
+  confidence: number;
+  reasoning: string;
+  riskLevel: "low" | "medium" | "high";
+  timeframe: "short" | "medium" | "long";
+  publishedAt: string;
+}
+
+export interface UserPreferencesDTO {
+  id: string;
+  investmentGoals: string[];
+  riskTolerance: "conservative" | "moderate" | "aggressive";
+  preferredSectors: string[];
+  notificationSettings: {
+    insights: boolean;
+    ipos: boolean;
+    recommendations: boolean;
+    alerts: boolean;
+  };
+}
+
+export interface AIWebSocketEvent {
+  type: "insight" | "recommendation" | "alert";
+  data: AIInsightDTO | AIRecommendationDTO;
+  timestamp: string;
 }
