@@ -1,0 +1,12 @@
+{
+  "name": "market-dashboard",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@8.15.1",
+  "scripts": {
+    "dev": "pnpm -r --parallel dev",
+    "build": "pnpm -r build",
+    "lint": "pnpm -r lint",
+    "test:web": "pnpm --filter web test"
+  }
+}
