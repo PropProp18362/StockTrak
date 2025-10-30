@@ -1,0 +1,73 @@
+:root {
+  --font-sans: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-alt: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --color-background: 220 38% 98%;
+  --color-foreground: 224 14% 16%;
+  --color-primary: 258 90% 66%;
+  --color-primary-foreground: 0 0% 100%;
+  --color-muted: 220 14% 92%;
+  --color-muted-foreground: 224 14% 36%;
+  --color-accent: 199 85% 65%;
+  --color-accent-foreground: 210 40% 14%;
+  --color-destructive: 0 72% 56%;
+  --color-destructive-foreground: 0 0% 100%;
+  --color-border: 222 25% 84%;
+  --color-input: 222 25% 84%;
+  --color-ring: 258 90% 66%;
+  --color-surface-glass-start: 210 50% 100%;
+  --color-surface-glass-end: 210 40% 92%;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+
+  --shadow-glass: 0 12px 45px -18px rgba(15, 23, 42, 0.35);
+  --shadow-glow: 0 20px 60px -24px rgba(88, 86, 214, 0.45);
+}
+
+.dark,
+[data-theme='dark'] {
+  --color-background: 222 47% 8%;
+  --color-foreground: 210 40% 96%;
+  --color-primary: 258 93% 68%;
+  --color-primary-foreground: 0 0% 100%;
+  --color-muted: 222 36% 12%;
+  --color-muted-foreground: 213 27% 78%;
+  --color-accent: 199 100% 60%;
+  --color-accent-foreground: 210 40% 12%;
+  --color-destructive: 0 72% 60%;
+  --color-destructive-foreground: 0 0% 100%;
+  --color-border: 218 32% 17%;
+  --color-input: 218 32% 17%;
+  --color-ring: 258 93% 68%;
+  --color-surface-glass-start: 224 45% 18%;
+  --color-surface-glass-end: 224 47% 12%;
+}
+
+body {
+  background-color: hsl(var(--color-background));
+  color: hsl(var(--color-foreground));
+}
+
+.bg-glass {
+  background-image: linear-gradient(
+      130deg,
+      hsl(var(--color-surface-glass-start) / 0.8),
+      hsl(var(--color-surface-glass-end) / 0.68)
+    );
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-glass);
+  border: 1px solid hsl(var(--color-border) / 0.6);
+  backdrop-filter: blur(18px);
+}
+
+.text-glow {
+  text-shadow: 0 0 20px hsl(var(--color-primary) / 0.45);
+}
+
+.glass-outline {
+  border: 1px solid hsl(var(--color-border) / 0.6);
+  backdrop-filter: blur(20px);
+}

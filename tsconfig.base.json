@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "lib": ["DOM", "DOM.Iterable", "ES2020"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "allowJs": false,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "strict": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "paths": {
+      "@acme/ui": ["packages/ui/src/index"],
+      "@acme/ui/*": ["packages/ui/src/*"],
+      "@acme/design-tokens": ["packages/design-tokens/src/index"],
+      "@acme/design-tokens/*": ["packages/design-tokens/src/*"],
+      "@acme/api-client": ["packages/api-client/src/index"],
+      "@acme/api-client/*": ["packages/api-client/src/*"]
+    },
+    "types": []
+  },
+  "include": ["packages", "apps"]
+}
