@@ -1,0 +1,64 @@
+# Development override for docker-compose.yml
+# This file is automatically loaded by Docker Compose and overrides the base configuration
+# Use this for local development with hot reloading and debugging
+
+version: '3.8'
+
+services:
+  # Override API service for development
+  api:
+    volumes:
+      - ./packages/api/src:/app/src
+      - ./packages/api/prisma:/app/prisma
+      - ./packages/api/logs:/app/logs
+      - /app/node_modules/.cache
+    environment:
+      - NODE_ENV=development
+      - LOG_LEVEL=debug
+    command: npm run dev
+
+  # Override Web service for development
+  web:
+    volumes:
+      - ./packages/web/src:/app/src
+      - ./packages/web/public:/app/public
+      - ./packages/web/.next:/app/.next
+      - /app/node_modules/.cache
+    environment:
+      - NODE_ENV=development
+      - NEXT_PUBLIC_API_URL=http://localhost:3001
+    command: npm run dev
+
+  # Override AI service for development
+  ai:
+    volumes:
+      - ./packages/ai/src:/app/src
+      - ./packages/ai/logs:/app/logs
+    environment:
+      - ENVIRONMENT=development
+      - LOG_LEVEL=debug
+    command: python -m uvicorn src.main:app --reload --host 0.0.0.0 --port 3002
+
+  # Add admin tools for development
+  postgres-admin:
+    image: dpage/pgadmin4:latest
+    container_name: fullstack-pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@example.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"
+    depends_on:
+      - postgres
+
+  redis-commander:
+    image: rediscommander/redis-commander:latest
+    container_name: fullstack-redis-commander
+    restart: unless-stopped
+    environment:
+      REDIS_HOSTS: local:redis:6379
+    ports:
+      - "8081:8081"
+    depends_on:
+      - redis
